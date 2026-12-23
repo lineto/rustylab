@@ -1,0 +1,1107 @@
+{
+  "version":8,
+  "font":{
+    "glyphsCount":10,
+    "upm":1000,
+    "glyphs":[
+      {
+        "name":"A",
+        "unicode":"0041",
+        "lastModified":"2026-12-23 17:24:35",
+        "openTypeGlyphClass":1,
+        "layers":[
+          {
+            "name":"mask.Bold",
+            "flags":12,
+            "advanceWidth":600,
+            "elements":[
+              {
+                "elementData":{
+                  "contours":[
+                    {
+                      "nodes":[
+                        "40 0",
+                        "40 690",
+                        "560 690",
+                        "560 0"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "color":"#96000096"
+          },
+          {
+            "name":"Bold",
+            "note":"base of Aacute",
+            "colorFlag":1,
+            "flags":0,
+            "advanceWidth":630,
+            "elements":[
+              {
+                "elementData":{
+                  "contours":[
+                    {
+                      "nodes":[
+                        "50 0",
+                        "260 700",
+                        "380 700",
+                        "590 0",
+                        "470 0",
+                        "320 600",
+                        "170 0"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "guidelines":[
+              {
+                "name":"middle",
+                "vertical":true,
+                "position":320
+              },
+              {
+                "center":"120 200",
+                "vector":"86.6025 50"
+              },
+              {
+                "name":"bar",
+                "horizontal":true,
+                "position":350
+              }
+            ],
+            "anchors":[
+              {
+                "name":"top",
+                "point":"320 700"
+              },
+              {
+                "name":"bottom",
+                "point":"320 0"
+              }
+            ],
+            "color":"#bac000",
+            "lib":{
+              "com.lineto.test":7,
+              "public.markColor":"1,0,0,1"
+            }
+          },
+          {
+            "name":"mask.Light",
+            "flags":13,
+            "advanceWidth":600,
+            "elements":[
+              {
+                "elementData":{
+                  "contours":[
+                    {
+                      "nodes":[
+                        "40 0",
+                        "40 690",
+                        "560 690",
+                        "560 0"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "color":"#96000096"
+          },
+          {
+            "name":"Light",
+            "note":"base of Aacute",
+            "colorFlag":1,
+            "flags":0,
+            "advanceWidth":630,
+            "elements":[
+              {
+                "elementData":{
+                  "contours":[
+                    {
+                      "nodes":[
+                        "50 0",
+                        "300 700",
+                        "340 700",
+                        "590 0",
+                        "550 0",
+                        "320 600",
+                        "90 0"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "guidelines":[
+              {
+                "name":"middle",
+                "vertical":true,
+                "position":320
+              },
+              {
+                "center":"120 200",
+                "vector":"86.6025 50"
+              },
+              {
+                "name":"bar",
+                "horizontal":true,
+                "position":350
+              }
+            ],
+            "anchors":[
+              {
+                "name":"top",
+                "point":"320 700"
+              },
+              {
+                "name":"bottom",
+                "point":"320 0"
+              }
+            ],
+            "color":"#00cce5",
+            "active":true,
+            "lib":{
+              "com.lineto.test":7,
+              "public.markColor":"1,0,0,1"
+            }
+          }
+        ]
+      },
+      {
+        "name":"V",
+        "unicode":"0056",
+        "lastModified":"2026-12-23 17:24:35",
+        "openTypeGlyphClass":1,
+        "layers":[
+          {
+            "name":"Bold",
+            "flags":0,
+            "advanceWidth":600,
+            "elements":[
+              {
+                "elementData":{
+                  "contours":[
+                    {
+                      "nodes":[
+                        "30 700",
+                        "150 700",
+                        "300 100",
+                        "450 700",
+                        "570 700",
+                        "360 0",
+                        "240 0"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "color":"#bac000"
+          },
+          {
+            "name":"Light",
+            "flags":0,
+            "advanceWidth":600,
+            "elements":[
+              {
+                "elementData":{
+                  "contours":[
+                    {
+                      "nodes":[
+                        "30 700",
+                        "70 700",
+                        "300 100",
+                        "530 700",
+                        "570 700",
+                        "320 0",
+                        "280 0"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "color":"#00cce5",
+            "active":true
+          }
+        ]
+      },
+      {
+        "name":"O",
+        "unicode":"004f",
+        "lastModified":"2026-12-23 17:24:35",
+        "openTypeGlyphClass":1,
+        "layers":[
+          {
+            "name":"Bold",
+            "flags":0,
+            "advanceWidth":698,
+            "elements":[
+              {
+                "elementData":{
+                  "contours":[
+                    {
+                      "nodes":[
+                        "343 -10 s",
+                        "178 -10  43 152  43 350 s",
+                        "43 548  178 710  343 710 s",
+                        "508 710  643 548  643 350 s",
+                        "643 152  508 -10 c"
+                      ]
+                    },
+                    {
+                      "nodes":[
+                        "343 110 s",
+                        "244 110  163 218  163 350 s",
+                        "163 482  244 590  343 590 s",
+                        "442 590  523 482  523 350 s",
+                        "523 218  442 110 c"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "anchors":[
+              {
+                "name":"top",
+                "point":"343 700"
+              }
+            ],
+            "color":"#bac000"
+          },
+          {
+            "name":"Light",
+            "flags":0,
+            "advanceWidth":698,
+            "elements":[
+              {
+                "elementData":{
+                  "contours":[
+                    {
+                      "nodes":[
+                        "343 -10 s",
+                        "178 -10  43 152  43 350 s",
+                        "43 548  178 710  343 710 s",
+                        "508 710  643 548  643 350 s",
+                        "643 152  508 -10 c"
+                      ]
+                    },
+                    {
+                      "nodes":[
+                        "343 30 s",
+                        "200 30  83 174  83 350 s",
+                        "83 526  200 670  343 670 s",
+                        "486 670  603 526  603 350 s",
+                        "603 174  486 30 c"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "anchors":[
+              {
+                "name":"top",
+                "point":"343 700"
+              }
+            ],
+            "color":"#00cce5",
+            "active":true
+          }
+        ]
+      },
+      {
+        "name":"T",
+        "unicode":"0054",
+        "lastModified":"2026-12-23 16:24:35",
+        "openTypeGlyphClass":1,
+        "layers":[
+          {
+            "name":"Bold",
+            "flags":0,
+            "advanceWidth":559,
+            "elements":[
+              {
+                "elementData":{
+                  "contours":[
+                    {
+                      "nodes":[
+                        "23 700",
+                        "543 700",
+                        "543 580",
+                        "343 580",
+                        "343 0",
+                        "223 0",
+                        "223 580",
+                        "23 580"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "color":"#bac000"
+          },
+          {
+            "name":"Light",
+            "flags":0,
+            "advanceWidth":559,
+            "elements":[
+              {
+                "elementData":{
+                  "contours":[
+                    {
+                      "nodes":[
+                        "23 700",
+                        "543 700",
+                        "543 660",
+                        "303 660",
+                        "303 0",
+                        "263 0",
+                        "263 660",
+                        "23 660"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "color":"#00cce5",
+            "active":true
+          }
+        ]
+      },
+      {
+        "name":"acutecomb",
+        "unicode":"0301",
+        "lastModified":"2026-12-23 17:24:35",
+        "openTypeGlyphClass":3,
+        "layers":[
+          {
+            "name":"Bold",
+            "flags":0,
+            "advanceWidth":0,
+            "elements":[
+              {
+                "elementData":{
+                  "contours":[
+                    {
+                      "nodes":[
+                        "-60 750",
+                        "0 900",
+                        "60 900",
+                        "0 750"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "anchors":[
+              {
+                "name":"_top",
+                "point":"0 700"
+              }
+            ],
+            "color":"#bac000"
+          },
+          {
+            "name":"Light",
+            "flags":0,
+            "advanceWidth":0,
+            "elements":[
+              {
+                "elementData":{
+                  "contours":[
+                    {
+                      "nodes":[
+                        "-60 750",
+                        "0 900",
+                        "60 900",
+                        "0 750"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "anchors":[
+              {
+                "name":"_top",
+                "point":"0 700"
+              }
+            ],
+            "color":"#00cce5",
+            "active":true
+          }
+        ]
+      },
+      {
+        "name":"Aacute",
+        "unicode":"00c1",
+        "lastModified":"2026-12-23 17:24:35",
+        "openTypeGlyphClass":1,
+        "layers":[
+          {
+            "name":"Bold",
+            "flags":0,
+            "advanceWidth":630,
+            "elements":[
+              {
+                "component":{
+                  "glyphName":"A"
+                }
+              },
+              {
+                "component":{
+                  "glyphName":"acutecomb"
+                },
+                "transform":{
+                  "xOffset":320
+                },
+                "nonSpacing":true
+              }
+            ],
+            "anchors":[
+              {
+                "name":"top",
+                "point":"350 900"
+              }
+            ],
+            "color":"#bac000"
+          },
+          {
+            "name":"Light",
+            "flags":0,
+            "advanceWidth":630,
+            "elements":[
+              {
+                "component":{
+                  "glyphName":"A"
+                }
+              },
+              {
+                "component":{
+                  "glyphName":"acutecomb"
+                },
+                "transform":{
+                  "xOffset":320
+                },
+                "nonSpacing":true
+              }
+            ],
+            "anchors":[
+              {
+                "name":"top",
+                "point":"350 900"
+              }
+            ],
+            "color":"#00cce5",
+            "active":true
+          }
+        ]
+      },
+      {
+        "name":"Oacute",
+        "unicode":"00d3",
+        "lastModified":"2026-12-23 17:24:35",
+        "openTypeGlyphClass":1,
+        "layers":[
+          {
+            "name":"Bold",
+            "flags":0,
+            "advanceWidth":700,
+            "elements":[
+              {
+                "component":{
+                  "glyphName":"O"
+                },
+                "transform":{
+                  "xOffset":7
+                }
+              },
+              {
+                "component":{
+                  "glyphName":"acutecomb"
+                },
+                "transform":{
+                  "xOffset":350
+                },
+                "nonSpacing":true
+              }
+            ],
+            "color":"#bac000"
+          },
+          {
+            "name":"Light",
+            "flags":0,
+            "advanceWidth":700,
+            "elements":[
+              {
+                "component":{
+                  "glyphName":"O"
+                },
+                "transform":{
+                  "xOffset":7
+                }
+              },
+              {
+                "component":{
+                  "glyphName":"acutecomb"
+                },
+                "transform":{
+                  "xOffset":350
+                },
+                "nonSpacing":true
+              }
+            ],
+            "color":"#00cce5",
+            "active":true
+          }
+        ]
+      },
+      {
+        "name":"Vturned",
+        "unicode":"0245",
+        "lastModified":"2026-12-23 17:24:35",
+        "openTypeGlyphClass":1,
+        "layers":[
+          {
+            "name":"Bold",
+            "flags":0,
+            "advanceWidth":607,
+            "elements":[
+              {
+                "component":{
+                  "glyphName":"V"
+                },
+                "transform":{
+                  "xScale":-1,
+                  "yScale":-1,
+                  "xOffset":600,
+                  "yOffset":700
+                }
+              }
+            ],
+            "color":"#bac000"
+          },
+          {
+            "name":"Light",
+            "flags":0,
+            "advanceWidth":607,
+            "elements":[
+              {
+                "component":{
+                  "glyphName":"V"
+                },
+                "transform":{
+                  "xScale":-1,
+                  "yScale":-1,
+                  "xOffset":600,
+                  "yOffset":700
+                }
+              }
+            ],
+            "color":"#00cce5",
+            "active":true
+          }
+        ]
+      },
+      {
+        "name":"Asmall",
+        "lastModified":"2026-12-23 17:24:35",
+        "openTypeGlyphClass":1,
+        "layers":[
+          {
+            "name":"Bold",
+            "flags":0,
+            "advanceWidth":425,
+            "elements":[
+              {
+                "component":{
+                  "glyphName":"A"
+                },
+                "transform":{
+                  "xScale":0.7,
+                  "yScale":0.7,
+                  "xOffset":-9
+                }
+              }
+            ],
+            "color":"#bac000"
+          },
+          {
+            "name":"Light",
+            "flags":0,
+            "advanceWidth":425,
+            "elements":[
+              {
+                "component":{
+                  "glyphName":"A"
+                },
+                "transform":{
+                  "xScale":0.7,
+                  "yScale":0.7,
+                  "xOffset":-9
+                }
+              }
+            ],
+            "color":"#00cce5",
+            "active":true
+          }
+        ]
+      },
+      {
+        "name":"space",
+        "unicode":"0020",
+        "lastModified":"2026-12-23 16:24:35",
+        "openTypeGlyphClass":1,
+        "layers":[
+          {
+            "name":"Bold",
+            "flags":0,
+            "advanceWidth":250,
+            "color":"#bac000"
+          },
+          {
+            "name":"Light",
+            "flags":0,
+            "advanceWidth":250,
+            "color":"#00cce5",
+            "active":true
+          }
+        ]
+      }
+    ],
+    "axes":[
+      {
+        "name":"weight",
+        "shortName":"wt",
+        "tag":"wght",
+        "designMinimum":300,
+        "designMaximum":700,
+        "minimum":300,
+        "maximum":700,
+        "default":300,
+        "playStart":300,
+        "playEnd":700,
+        "axisGraph":{
+          "300":300,
+          "700":700
+        }
+      }
+    ],
+    "defaultMaster":"Light",
+    "currentMaster":"Light",
+    "interpolationFlags":0,
+    "classes":[
+      {
+        "name":"caps",
+        "names":[
+          "A",
+          "O",
+          "T",
+          "V"
+        ]
+      }
+    ],
+    "openTypeFeatures":[
+      {
+        "feature":"languagesystem DFLT dflt;\nlanguagesystem latn dflt;\n"
+      },
+      {
+        "name":"ss01",
+        "feature":"feature ss01 {\n  sub A by Asmall;\n} ss01;\n"
+      }
+    ],
+    "hinting":{
+      "gasp":[
+        15,
+        65535
+      ]
+    },
+    "info":{
+      "tfn":"Trip",
+      "sgn":"Trip Light",
+      "creationDate":"2026/12/23 16:24:35",
+      "versionMajor":1,
+      "versionMinor":0,
+      "version":"Version 1.000",
+      "codepageRange":"0000000000000000",
+      "unicodeRange":"00000000000000000000000000000000",
+      "useTypoMetrics":false,
+      "embedding":"0004"
+    },
+    "meta":{
+      "metaCreator":true,
+      "metaFormatVersion":8,
+      "metaBuild":"8984"
+    },
+    "settings":{
+    },
+    "masters":[
+      {
+        "fontMaster":{
+          "name":"Light",
+          "tsn":"Light",
+          "sgn":"Trip Light",
+          "ffn":"Trip Light",
+          "psn":"Trip-Light",
+          "weight_name":"Light",
+          "width_name":"Normal",
+          "slope_name":"Plain",
+          "ascender":800,
+          "descender":-200,
+          "xHeight":500,
+          "capsHeight":700,
+          "measurement":250,
+          "weight":300,
+          "width":5,
+          "lineGap":100,
+          "safeTop":750,
+          "safeBottom":250,
+          "underlineThickness":50,
+          "underlinePosition":-100,
+          "cornerTension":0.67,
+          "panose":"0 0 0 0 0 0 0 0 0 0",
+          "location":{
+            "wt":300
+          },
+          "otherData":{
+            "DistanceX":50,
+            "DistanceY":50,
+            "HintingMaxH":250,
+            "HintingMaxV":250,
+            "HintingMinH":20,
+            "HintingMinV":20,
+            "OS2UseTypoMetrics":false,
+            "OpticalLeft":0,
+            "OpticalRight":0,
+            "ProcessLoops":false,
+            "TtHinter":1,
+            "TtHorizSmoothing":0,
+            "TtNoSmoothing":0,
+            "TtaFamilyAlign":false,
+            "TtaHintComposites":true,
+            "TtaHintingLimit":200,
+            "TtaHintingRangeMax":50,
+            "TtaHintingRangeMin":8,
+            "TtaIncreaseXHeight":11,
+            "TtaNoClipping":true,
+            "TtaSharpDw":false,
+            "TtaSharpGdi":true,
+            "TtaSharpGray":false,
+            "hhea_ascender":800,
+            "hhea_descender":-200,
+            "hhea_line_gap":100,
+            "hhea_use_custom":false,
+            "strikeout_position":300,
+            "strikeout_size":50,
+            "subscript_x_offset":0,
+            "subscript_x_size":650,
+            "subscript_y_offset":75,
+            "subscript_y_size":600,
+            "superscript_x_offset":0,
+            "superscript_x_size":650,
+            "superscript_y_offset":350,
+            "superscript_y_size":600
+          },
+          "lib":{
+            "com.fontlab.masterFilename":"Trip-Light",
+            "com.lineto.test":{
+              "keep":true
+            }
+          },
+          "hintingParameters":{
+          },
+          "kerning":{
+            "kerningClasses":[
+              {
+                "name":"public.kern1.A",
+                "1st":true,
+                "names":[
+                  "A",
+                  "Aacute"
+                ]
+              },
+              {
+                "name":"public.kern1.O",
+                "1st":true,
+                "names":[
+                  "O",
+                  "Oacute"
+                ]
+              },
+              {
+                "name":"public.kern1.V",
+                "1st":true,
+                "names":[
+                  "V"
+                ]
+              },
+              {
+                "name":"public.kern2.A",
+                "2nd":true,
+                "names":[
+                  "A",
+                  "Aacute"
+                ]
+              },
+              {
+                "name":"public.kern2.O",
+                "2nd":true,
+                "names":[
+                  "O",
+                  "Oacute"
+                ]
+              },
+              {
+                "name":"public.kern2.V",
+                "2nd":true,
+                "names":[
+                  "V"
+                ]
+              }
+            ],
+            "pairs":{
+              "@public.kern1.A":{
+                "@public.kern2.O":"-5",
+                "Asmall":"-20",
+                "T":"-85",
+                "V":"-111"
+              },
+              "@public.kern1.O":{
+                "@public.kern2.A":"-5",
+                "Asmall":"-90",
+                "T":"-35",
+                "V":"-20"
+              },
+              "@public.kern1.V":{
+                "@public.kern2.A":"-70",
+                "@public.kern2.O":"-20",
+                "Asmall":"-85",
+                "T":"5"
+              },
+              "Aacute":{
+                "V":"-70"
+              },
+              "Asmall":{
+                "@public.kern2.A":"-20",
+                "@public.kern2.O":"-90",
+                "T":"-40",
+                "V":"-85"
+              },
+              "Oacute":{
+                "V":"-12"
+              },
+              "T":{
+                "@public.kern2.A":"-85",
+                "@public.kern2.O":"-35",
+                "Asmall":"-40",
+                "O":"-15",
+                "T":"15",
+                "V":"5"
+              }
+            }
+          },
+          "measurements":{
+            "ItalicAngle":"0",
+            "Tension":"60",
+            "Ascender":"800",
+            "Descender":"-200",
+            "CapsHeight":"700",
+            "XHeight":"500",
+            "UT":"50",
+            "UP":"-100"
+          }
+        }
+      },
+      {
+        "fontMaster":{
+          "name":"Bold",
+          "tsn":"Bold",
+          "sgn":"Trip",
+          "ffn":"Trip Bold",
+          "psn":"Trip-Bold",
+          "weight_name":"Bold",
+          "width_name":"Normal",
+          "slope_name":"Plain",
+          "ascender":800,
+          "descender":-200,
+          "xHeight":500,
+          "capsHeight":700,
+          "measurement":250,
+          "weight":700,
+          "width":5,
+          "lineGap":100,
+          "safeTop":750,
+          "safeBottom":250,
+          "underlineThickness":50,
+          "underlinePosition":-100,
+          "cornerTension":0.67,
+          "panose":"0 0 0 0 0 0 0 0 0 0",
+          "location":{
+            "wt":700
+          },
+          "otherData":{
+            "DistanceX":50,
+            "DistanceY":50,
+            "HintingMaxH":250,
+            "HintingMaxV":250,
+            "HintingMinH":20,
+            "HintingMinV":20,
+            "OS2UseTypoMetrics":false,
+            "OpticalLeft":0,
+            "OpticalRight":0,
+            "ProcessLoops":false,
+            "TtHinter":1,
+            "TtHorizSmoothing":0,
+            "TtNoSmoothing":0,
+            "TtaFamilyAlign":false,
+            "TtaHintComposites":true,
+            "TtaHintingLimit":200,
+            "TtaHintingRangeMax":50,
+            "TtaHintingRangeMin":8,
+            "TtaIncreaseXHeight":11,
+            "TtaNoClipping":true,
+            "TtaSharpDw":false,
+            "TtaSharpGdi":true,
+            "TtaSharpGray":false,
+            "hhea_ascender":800,
+            "hhea_descender":-200,
+            "hhea_line_gap":100,
+            "hhea_use_custom":false,
+            "strikeout_position":300,
+            "strikeout_size":50,
+            "subscript_x_offset":0,
+            "subscript_x_size":650,
+            "subscript_y_offset":75,
+            "subscript_y_size":600,
+            "superscript_x_offset":0,
+            "superscript_x_size":650,
+            "superscript_y_offset":350,
+            "superscript_y_size":600
+          },
+          "lib":{
+            "com.fontlab.masterFilename":"Trip-Bold",
+            "com.lineto.test":{
+              "keep":true
+            }
+          },
+          "hintingParameters":{
+          },
+          "kerning":{
+            "kerningClasses":[
+              {
+                "name":"public.kern1.A",
+                "1st":true,
+                "names":[
+                  "A",
+                  "Aacute"
+                ]
+              },
+              {
+                "name":"public.kern1.O",
+                "1st":true,
+                "names":[
+                  "O",
+                  "Oacute"
+                ]
+              },
+              {
+                "name":"public.kern1.V",
+                "1st":true,
+                "names":[
+                  "V"
+                ]
+              },
+              {
+                "name":"public.kern2.A",
+                "2nd":true,
+                "names":[
+                  "A",
+                  "Aacute"
+                ]
+              },
+              {
+                "name":"public.kern2.O",
+                "2nd":true,
+                "names":[
+                  "O",
+                  "Oacute"
+                ]
+              },
+              {
+                "name":"public.kern2.V",
+                "2nd":true,
+                "names":[
+                  "V"
+                ]
+              }
+            ],
+            "pairs":{
+              "@public.kern1.A":{
+                "@public.kern2.O":"-5",
+                "Asmall":"-20",
+                "T":"-65",
+                "V":"-111"
+              },
+              "@public.kern1.O":{
+                "@public.kern2.A":"-5",
+                "Asmall":"-90",
+                "T":"-20",
+                "V":"-20"
+              },
+              "@public.kern1.V":{
+                "@public.kern2.A":"-55",
+                "@public.kern2.O":"-20",
+                "Asmall":"-80",
+                "V":"-5"
+              },
+              "Aacute":{
+                "V":"-55"
+              },
+              "Asmall":{
+                "@public.kern2.A":"-20",
+                "@public.kern2.O":"-90",
+                "T":"-40",
+                "V":"-80"
+              },
+              "Oacute":{
+                "V":"-24"
+              },
+              "T":{
+                "@public.kern2.A":"-65",
+                "@public.kern2.O":"-20",
+                "Asmall":"-40",
+                "O":"-30",
+                "T":"15"
+              }
+            }
+          },
+          "measurements":{
+            "ItalicAngle":"0",
+            "Tension":"60",
+            "Ascender":"800",
+            "Descender":"-200",
+            "CapsHeight":"700",
+            "XHeight":"500",
+            "UT":"50",
+            "UP":"-100"
+          }
+        }
+      }
+    ],
+    "lib":{
+      "com.fontlab.mastersFolder":"."
+    }
+  },
+  "workspace":{
+    "xml":"<?xml version=\"1.0\"?><WindowManager><FrameWindow x=\"42\" y=\"30\" width=\"1728\" height=\"1089\" mainWindow=\"0\" uid=\"0c0ad478-f8d5-4f2f-9fd8-e428b75b01b8\"><Window id=\"e2acee16-c5b1-4454-b311-f9ada452de6f\" title=\" Trip: Light \" permanent=\"0\" active=\"1\" fl.bottom=\"false\" fl.columns=\"10\" fl.list=\"false\" fl.list_width=\"150\" fl.property=\"false\" fl.sidebar=\"true\" fl.table=\"true\" fl.type=\"font\"/></FrameWindow><Dock x=\"642\" y=\"393\" width=\"732\" height=\"287\"><Column><Section width=\"732\" height=\"287\" floatingWidth=\"732\" floatingHeight=\"287\" dockedVerticalWidth=\"-1\" dockedVerticalHeight=\"-1\" dockedHorizontalWidth=\"-1\" dockedHorizontalHeight=\"-1\" collapsed=\"0\" canDock=\"2\"><Panel id=\"20\" title=\"Scripting\" active=\"1\" floatingWidth=\"732\" floatingHeight=\"287\" dockedVerticalWidth=\"-1\" dockedVerticalHeight=\"-1\" dockedHorizontalWidth=\"-1\" dockedHorizontalHeight=\"-1\" prop.console=\"false\" prop.query=\"false\"/></Section></Column></Dock><Dock x=\"43\" y=\"330\" width=\"1093\" height=\"114\"><Column><Section width=\"1093\" height=\"114\" floatingWidth=\"1093\" floatingHeight=\"114\" dockedVerticalWidth=\"-1\" dockedVerticalHeight=\"-1\" dockedHorizontalWidth=\"-1\" dockedHorizontalHeight=\"-1\" collapsed=\"0\" canDock=\"2\"><Panel id=\"22\" title=\"Output\" active=\"1\" floatingWidth=\"1093\" floatingHeight=\"114\" dockedVerticalWidth=\"-1\" dockedVerticalHeight=\"-1\" dockedHorizontalWidth=\"-1\" dockedHorizontalHeight=\"-1\"/></Section></Column></Dock><Desktop index=\"0\"><Toolbar id=\"1001\" visible=\"true\" dockEdge=\"2\"/></Desktop></WindowManager>\n"
+  }
+}

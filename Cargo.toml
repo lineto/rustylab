@@ -1,0 +1,12 @@
+[package]
+name = "rustylab"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Reading and editing FontLab files, with everything else in them left as it is"
+repository = "https://github.com/lineto/rustylab"
+keywords = ["font", "fontlab", "kerning", "typography", "vfj"]
+categories = ["parser-implementations"]
+
+[dependencies]
+serde_json = "1"
