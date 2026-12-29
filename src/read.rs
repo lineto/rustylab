@@ -51,6 +51,7 @@ fn axis(node: &Node) -> Result<Axis, Error> {
 fn master(node: &Node) -> Result<Master, Error> {
     let location = node.get("location").map_or(&[][..], Node::entries);
     let angle = node.get("measurements").and_then(|held| held.text("ItalicAngle")).and_then(|angle| angle.parse().ok());
+    let angle = angle.filter(|angle: &f64| angle.is_finite());
     Ok(Master {
         name: string(node, "name"),
         location: location.iter().filter_map(|(axis, at)| Some((axis.clone(), at.as_number()?))).collect(),
@@ -103,7 +104,7 @@ pub(crate) fn strings(node: &Node, key: &str) -> Vec<String> {
 pub(crate) fn position(text: &str) -> Result<(f64, f64), Error> {
     let numbers: Result<Vec<f64>, _> = text.split_whitespace().map(str::parse).collect();
     match numbers.as_deref() {
-        Ok([x, y]) => Ok((*x, *y)),
+        Ok([x, y]) if x.is_finite() && y.is_finite() => Ok((*x, *y)),
         _ => Err(Error::Malformed(format!("position {text:?}"))),
     }
 }
