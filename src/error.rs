@@ -9,6 +9,8 @@ pub enum Error {
     UnknownMaster(String),
     /// An edit reached a construction it cannot change without guessing.
     Unsupported { glyph: String, what: String },
+    /// A new value is not a finite number.
+    NotFinite,
 }
 
 impl fmt::Display for Error {
@@ -18,6 +20,7 @@ impl fmt::Display for Error {
             Error::Version(version) => write!(out, "FontLab format version {version} is not supported"),
             Error::UnknownMaster(name) => write!(out, "the font has no master {name}"),
             Error::Unsupported { glyph, what } => write!(out, "glyph {glyph} holds {what}, which cannot be edited"),
+            Error::NotFinite => write!(out, "a new value is not a finite number"),
         }
     }
 }

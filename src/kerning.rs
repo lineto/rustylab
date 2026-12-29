@@ -41,10 +41,14 @@ fn value(node: &Node) -> Result<f64, Error> {
         Some(text) => text.split(';').next().unwrap_or_default().trim().parse().ok(),
         None => node.as_number(),
     };
+    let number = number.filter(|number: &f64| number.is_finite());
     number.ok_or_else(|| Error::Malformed("a kerning value is not a number".into()))
 }
 
 pub(crate) fn edits(text: &str, root: &Node, master: &str, new: &Kerning) -> Result<Edits, Error> {
+    if new.pairs.values().any(|value| !value.is_finite()) {
+        return Err(Error::NotFinite);
+    }
     let unknown = || Error::UnknownMaster(master.to_owned());
     let font = root.get("font").ok_or_else(unknown)?;
     let master = masters(font).find(|node| node.text("name") == Some(master)).ok_or_else(unknown)?;
@@ -63,7 +67,8 @@ pub(crate) fn edits(text: &str, root: &Node, master: &str, new: &Kerning) -> Res
     if has_new_pairs {
         parts.push((PAIRS, written_pairs(text, held, new, &space)?));
     }
-    match held {
+    // FontLab leaves an empty object in a master without kerning:
+    match held.filter(|held| !held.entries().is_empty()) {
         Some(held) => parts.into_iter().for_each(|(key, part)| edits.set(text, held, key, part)),
         None if parts.is_empty() => {}
         None => {
@@ -88,14 +93,11 @@ fn written_groups(text: &str, held: Option<&Node>, new: &Kerning, outer: &str) -
             (&old.name, old.is_first, old.is_second) == (&new.name, new.is_first, new.is_second)
         };
         if let Some(node) = nodes.iter().find(same) {
-            let kept = &text[node.span.clone()];
-            return match node.get("names") {
-                Some(old) if group(node).glyphs != new.glyphs => {
-                    let at = old.span.start - node.span.start..old.span.end - node.span.start;
-                    format!("{}{}{}", &kept[..at.start], names(new), &kept[at.end..])
-                }
-                _ => kept.to_owned(),
-            };
+            let mut edits = Edits::default();
+            if group(node).glyphs != new.glyphs {
+                edits.set(text, node, "names", names(new));
+            }
+            return edits.apply_within(text, node.span.clone());
         }
         let mut entries = vec![format!("\"name\":{}", quoted(&new.name))];
         entries.extend(new.is_first.then(|| "\"1st\":true".to_owned()));

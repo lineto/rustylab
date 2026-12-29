@@ -1,6 +1,6 @@
 //! New sidebearings, written into the layers they change.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 use crate::edits::{block, deeper, space_inside, Edits};
 use crate::json::{quoted, Node};
@@ -18,6 +18,9 @@ pub struct Spacing {
 }
 
 pub(crate) fn edits(text: &str, root: &Node, changes: &[Spacing]) -> Result<Edits, Error> {
+    if changes.iter().any(|each| !each.left.is_finite() || !each.right.is_finite()) {
+        return Err(Error::NotFinite);
+    }
     let Some(font) = root.get("font") else { return Ok(Edits::default()) };
     let changes = changes.iter().map(|each| ((each.glyph.as_str(), each.layer.as_str()), (each.left, each.right)));
     let mut spacer = Spacer { text, shared: Shared::of(font), changes: changes.collect(), edits: Edits::default() };
@@ -41,8 +44,6 @@ struct Spacer<'a> {
 struct Place<'a> {
     glyph: &'a str,
     layer: &'a str,
-    /// Another place refers to the shape group around it.
-    is_shared: bool,
 }
 
 impl Place<'_> {
@@ -60,7 +61,7 @@ impl<'a> Spacer<'a> {
             self.edits.set(self.text, node, "advanceWidth", number(advance + left + right));
         }
         for element in node.list("elements") {
-            self.shape(element, left, Place { glyph, layer, is_shared: false })?;
+            self.shape(element, left, Place { glyph, layer })?;
         }
         if left != 0.0 {
             for line in ["guidelines", "hints", "zones"].iter().flat_map(|key| node.list(key)) {
@@ -76,8 +77,12 @@ impl<'a> Spacer<'a> {
     /// Move one shape by `x`, and a component also back by the change of its
     /// glyph.
     fn shape(&mut self, node: &'a Node, x: f64, place: Place<'a>) -> Result<(), Error> {
-        if reference(node).is_some() || label(node).is_some() {
-            return if x == 0.0 { Ok(()) } else { Err(place.unsupported("an element used in several places")) };
+        if is_shared(node) {
+            return if x != 0.0 || self.shows_change(node, place.layer)? {
+                Err(place.unsupported("an element used in several places"))
+            } else {
+                Ok(())
+            };
         }
         let data = node.get("elementData");
         let resolved = data.map(|data| self.shared.resolve(data)).transpose()?;
@@ -86,19 +91,19 @@ impl<'a> Spacer<'a> {
             Some(component) => self.change_of(self.shared.resolve(component)?, place.layer),
             None => 0.0,
         };
-        if base != 0.0 && place.is_shared {
-            return Err(place.unsupported("a component inside a shared group"));
-        }
-        if let Some(group) = data.and_then(|data| data.get("composite")) {
-            let is_shared = place.is_shared || [data, Some(group)].into_iter().flatten().any(|each| label(each).is_some());
-            for include in group.list("includes") {
-                self.shape(include, 0.0, Place { is_shared, ..place })?;
+        if let Some(group) = resolved.and_then(|data| data.get("composite")) {
+            if !data.is_some_and(is_shared) && !is_shared(group) {
+                for include in group.list("includes") {
+                    self.shape(include, 0.0, place)?;
+                }
+            } else if self.shows_change(node, place.layer)? {
+                return Err(place.unsupported("a component inside a shared group"));
             }
         }
 
         let key = if node.get("tx").is_some() { "tx" } else { "transform" };
         let held = node.get(key);
-        if held.is_some_and(|held| (x, base) != (0.0, 0.0) && (reference(held).is_some() || label(held).is_some())) {
+        if held.is_some_and(|held| (x, base) != (0.0, 0.0) && is_shared(held)) {
             return Err(place.unsupported("a transform used in several places"));
         }
         // The glyph of a component moves inside the transform:
@@ -124,6 +129,27 @@ impl<'a> Spacer<'a> {
             }
         }
         Ok(())
+    }
+
+    /// Whether a shape shows a changed glyph, itself or in the groups it holds.
+    fn shows_change(&self, shape: &'a Node, layer: &'a str) -> Result<bool, Error> {
+        // Groups can hold each other, and any number of times:
+        let mut seen = HashSet::new();
+        let mut shapes = vec![shape];
+        while let Some(shape) = shapes.pop() {
+            let shape = self.shared.resolve(shape)?;
+            if seen.insert(std::ptr::from_ref(shape)) {
+                let data = shape.get("elementData").map(|data| self.shared.resolve(data)).transpose()?;
+                if let Some(component) = shape.get("component").or_else(|| data?.get("component")) {
+                    if self.change_of(self.shared.resolve(component)?, layer) != 0.0 {
+                        return Ok(true);
+                    }
+                } else if let Some(group) = data.and_then(|data| data.get("composite")) {
+                    shapes.extend(self.shared.resolve(group)?.list("includes"));
+                }
+            }
+        }
+        Ok(false)
     }
 
     fn change_of(&self, component: &'a Node, layer: &'a str) -> f64 {
@@ -162,6 +188,11 @@ impl<'a> Spacer<'a> {
         self.edits.set(self.text, node, key, quoted(&format!("{} {}", number(x + by), number(y))));
         Ok(())
     }
+}
+
+/// Whether other places in the file use an object as well.
+fn is_shared(node: &Node) -> bool {
+    reference(node).is_some() || label(node).is_some()
 }
 
 /// The node strings of an outline that nothing else in the file uses, or None.

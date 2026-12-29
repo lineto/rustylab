@@ -32,17 +32,22 @@ impl Edits {
         }
     }
 
-    pub fn apply(mut self, text: &str) -> String {
+    pub fn apply(self, text: &str) -> String {
+        self.apply_within(text, 0..text.len())
+    }
+
+    /// The part of `text` in `span`, which holds all the edits, after them.
+    pub fn apply_within(mut self, text: &str, span: Range<usize>) -> String {
         // Insertions at one place keep their order, the sort is stable:
         self.0.sort_by_key(|(span, _)| span.start);
-        let mut out = String::with_capacity(text.len());
-        let mut at = 0;
-        for (span, new) in self.0 {
-            out.push_str(&text[at..span.start]);
+        let mut out = String::with_capacity(span.len());
+        let mut at = span.start;
+        for (replaced, new) in self.0 {
+            out.push_str(&text[at..replaced.start]);
             out.push_str(&new);
-            at = span.end;
+            at = replaced.end;
         }
-        out.push_str(&text[at..]);
+        out.push_str(&text[at..span.end]);
         out
     }
 }

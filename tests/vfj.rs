@@ -391,3 +391,76 @@ fn a_master_without_kerning_takes_it() {
     assert_eq!(file.font().unwrap().masters[0].kerning, kerning);
     assert_eq!(file.set_kerning("Bold", &kerning), Err(Error::UnknownMaster("Bold".into())));
 }
+
+/// A font with one master `R` that holds the given kerning.
+fn kerned(kerning: &str) -> String {
+    format!(r#"{{"version":8,"font":{{"glyphs":[],"masters":[{{"fontMaster":{{"name":"R","kerning":{kerning}}}}}]}}}}"#)
+}
+
+#[test]
+fn a_master_with_empty_kerning_takes_groups_and_pairs() {
+    let group = Group { name: "o".into(), is_first: true, is_second: false, glyphs: vec!["o".into()] };
+    let pairs = BTreeMap::from([(("@o".into(), "T".into()), 4.0)]);
+    let kerning = Kerning { groups: vec![group], pairs };
+    // FontLab writes the first for a font without kerning:
+    for held in ["{}", "{\n}", "null"] {
+        let mut file = Vfj::parse(&kerned(held)).unwrap();
+        file.set_kerning("R", &kerning).unwrap();
+        assert_eq!(file.font().unwrap().masters[0].kerning, kerning, "{held}");
+    }
+}
+
+#[test]
+fn a_group_without_glyphs_takes_some() {
+    let text = kerned(r#"{"kerningClasses":[{"name":"q","1st":true,"colorFlag":3}]}"#);
+    let mut file = Vfj::parse(&text).unwrap();
+    let mut kerning = file.font().unwrap().masters[0].kerning.clone();
+    kerning.groups[0].glyphs = vec!["a".into()];
+    file.set_kerning("R", &kerning).unwrap();
+    assert_eq!(file.text(), text.replace(r#""colorFlag":3"#, r#""colorFlag":3,"names":["a"]"#));
+}
+
+#[test]
+fn values_that_are_not_finite_are_refused() {
+    let mut file = trip();
+    let mut kerning = file.font().unwrap().masters[0].kerning.clone();
+    for value in [f64::NAN, f64::INFINITY] {
+        kerning.pairs.insert(("A".into(), "V".into()), value);
+        assert_eq!(file.set_kerning("Light", &kerning), Err(Error::NotFinite));
+        assert_eq!(file.space(&[spacing("A", "Light", value, 0.0)]), Err(Error::NotFinite));
+        assert_eq!(file.space(&[spacing("A", "Light", 0.0, value)]), Err(Error::NotFinite));
+    }
+    assert_eq!(file.text(), TRIP);
+    for text in [
+        kerned(r#"{"pairs":{"a":{"b":"NaN"}}}"#),
+        font_of(&glyph_of(r#""anchors":[{"name":"top","point":"inf 0"}]"#)),
+    ] {
+        assert!(matches!(Vfj::parse(&text).unwrap().font(), Err(Error::Malformed(_))), "{text}");
+    }
+}
+
+#[test]
+fn a_moved_component_in_a_shared_shape_is_not_guessed_at() {
+    let base = r#"{"name":"b","layers":[{"name":"Regular","advanceWidth":100}]}"#;
+    let group = r#"{"id":"x","composite":{"includes":[{"component":{"glyphName":"b"}}]}}"#;
+    // The group stands in a layer without a change, where nothing moves:
+    let other = format!(
+        r#"{{"name":"c","layers":[{{"name":"Bold","elements":[{{"elementData":{group}}},{{"id":"y","elementData":"x"}}]}}]}}"#
+    );
+    for element in [
+        r#"{"elementData":"x"}"#,
+        r#"{"elementData":{"href":"x"}}"#,
+        r#""y""#,
+        r#"{"id":"z","component":{"glyphName":"b"}}"#,
+        r#"{"elementData":{"composite":{"includes":[{"elementData":"x"}]}}}"#,
+    ] {
+        let glyph = glyph_of(&format!(r#""elements":[{element}]"#));
+        let mut file = Vfj::parse(&font_of(&format!("{base},{other},{glyph}"))).unwrap();
+        let before = file.text().to_owned();
+        let result = file.space(&[spacing("b", "Regular", 5.0, 0.0)]);
+        assert!(matches!(&result, Err(Error::Unsupported { glyph, .. }) if glyph == "a"), "{element}: {result:?}");
+        assert_eq!(file.text(), before);
+        // Its right side moves no component:
+        file.space(&[spacing("b", "Regular", 0.0, 5.0)]).unwrap();
+    }
+}
